@@ -1,0 +1,5 @@
+# Sign a model directory using Sigstore; the tool retrieves an OIDC token, signs the model, and writes the signature alongside it.
+model-sign sign --model-dir mymodel/ --signature mymodel.sig
+
+# Verify the model before loading in production; this ensures the signature matches and the signer identity is trusted.
+model-sign verify --model-dir mymodel/ --signature mymodel.sig

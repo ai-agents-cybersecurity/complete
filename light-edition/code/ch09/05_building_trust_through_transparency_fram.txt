@@ -1,0 +1,9 @@
+explanation_record = {
+  "trace_id": "alert-2024-09-15-12345",
+  "model_version": "rf_200_42",
+  "prediction": int(model.predict(sample.to_frame().T)[0]),
+  "top_features": shap_values.values.argsort()[-5:][::-1].tolist(),
+  "shap_values": shap_values.values.tolist(),
+  "timestamp": "2024-09-15T14:22:01Z"
+}
+# Persist to your Explanation Store (for example, Elasticsearch or a data lake)

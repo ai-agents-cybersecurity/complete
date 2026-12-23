@@ -1,0 +1,5 @@
+@@
+-    query = f"SELECT * FROM users WHERE username = '{username}'"
+-    result = cursor.execute(query).fetchall()
++    query = "SELECT * FROM users WHERE username = ?"
++    result = cursor.execute(query, (username,)).fetchall()

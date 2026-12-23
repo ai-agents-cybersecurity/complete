@@ -1,0 +1,27 @@
+{
+ "Deepfake_CEO_Fraud": {
+  "name": "Voice Deepfake Financial Fraud Campaign",
+  "phases": [
+   {
+    "phase": "Resource Development",
+    "technique": "Gather Victim Identity Information (T1598)",
+    "ai_enhancement": "Voice pattern analysis from public recordings",
+    "description": "AI analyzes CEO speeches, interviews to create voice model"
+   },
+   {
+    "phase": "Initial Access",
+    "technique": "Phishing (T1566)",
+    "ai_enhancement": "Deepfake voice calls",
+    "description": "AI-generated voice instructs finance team to transfer funds"
+   },
+   {
+    "phase": "Impact",
+    "technique": "Financial Theft (T1657)",
+    "ai_enhancement": "Real-time conversation adaptation",
+    "description": "AI responds to questions and objections in real-time"
+   }
+  ],
+  "success_probability": 0.45,
+  "detection_difficulty": "High"
+ }
+}

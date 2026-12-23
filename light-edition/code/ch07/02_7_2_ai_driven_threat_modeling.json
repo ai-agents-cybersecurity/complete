@@ -1,0 +1,62 @@
+{
+  "scenario_name": "Advanced Persistent Threat - Financial Services",
+  "attack_phases": [
+    {
+      "phase": "Initial Access",
+      "technique": "Spearphishing Attachment (T1566.001)",
+      "description": "PDF exploit targeting VDI environment",
+      "probability": 0.85,
+      "prerequisites": ["Email access", "Adobe Reader vulnerability"]
+    },
+    {
+      "phase": "Execution", 
+      "technique": "User Execution (T1204)",
+      "description": "Employee opens malicious PDF attachment",
+      "probability": 0.72,
+      "prerequisites": ["Social engineering success"]
+    },
+    {
+      "phase": "Persistence",
+      "technique": "Scheduled Task/Job (T1053)",
+      "description": "Establishes persistence via scheduled task",
+      "probability": 0.68,
+      "prerequisites": ["Local execution", "User privileges"]
+    },
+    {
+      "phase": "Privilege Escalation",
+      "technique": "Exploitation for Privilege Escalation (T1068)",
+      "description": "Exploits local vulnerability for system access",
+      "probability": 0.45,
+      "prerequisites": ["Local access", "Unpatched system"]
+    },
+    {
+      "phase": "Discovery",
+      "technique": "System Information Discovery (T1082)",
+      "description": "Enumerates system and network information",
+      "probability": 0.90,
+      "prerequisites": ["System access"]
+    },
+    {
+      "phase": "Lateral Movement",
+      "technique": "Remote Services: SMB/Windows Admin Shares (T1021.002)",
+      "description": "Moves to financial systems via SMB shares",
+      "probability": 0.55,
+      "prerequisites": ["Network access", "Valid credentials"]
+    },
+    {
+      "phase": "Exfiltration",
+      "technique": "Exfiltration Over C2 Channel (T1041)",
+      "description": "Exfiltrates financial data via command channel",
+      "probability": 0.78,
+      "prerequisites": ["Data access", "C2 communication"]
+    }
+  ],
+  "countermeasures": [
+    "Email attachment sandboxing",
+    "User security awareness training", 
+    "Endpoint detection and response (EDR)",
+    "Network segmentation",
+    "Data loss prevention (DLP)"
+  ],
+  "overall_success_probability": 0.42
+}

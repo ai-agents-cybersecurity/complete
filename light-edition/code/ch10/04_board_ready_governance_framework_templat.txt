@@ -1,0 +1,14 @@
+AI SYSTEM: [System Name]
+RISK LEVEL: [High/Medium/Low]
+DECISION REQUIRED: [Deploy/Modify/Halt/Continue]
+
+KEY FACTORS:
+✓ Technical performance: [Metrics]
+✓ Ethical assessment: [Pass/Fail/Conditional]
+✓ Legal compliance: [Compliant/Issues/Unknown]
+✓ Business impact: [Positive/Neutral/Negative]
+✓ Stakeholder feedback: [Summary]
+
+RECOMMENDATION: [Action with rationale]
+APPROVED BY: [Name, Title, Date]
+NEXT REVIEW: [Date]

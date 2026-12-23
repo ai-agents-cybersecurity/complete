@@ -1,0 +1,11 @@
+tools:
+  shell:
+    sandbox: nsjail:profile=low
+    approval: required
+    deny_patterns: ["rm -rf", "chmod 777", "curl -X POST http*"]
+  file_write:
+    allowed_paths: ["/workspace/scratch"]
+    approval: required
+  db_query:
+    max_rows: 1000
+    write: false

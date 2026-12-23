@@ -1,0 +1,21 @@
+agent:
+  name: fix_agent
+  model: gpt-4o # or Azure OpenAI deployment name
+  timeouts:
+    per_call_sec: 20
+    total_sec: 120
+  safety:
+    system_message: >
+      You are a secure code assistant. Propose minimal diffs that fix the vulnerability.
+      Do not change business logic. Prefer parameterized queries and input validation.
+    constraints:
+      - no_network
+      - read_only_fs
+      - max_diff_lines: 50
+  tools:
+    - name: sarif_reader
+      entrypoint: tools/sarif_reader.py
+      allowed_paths: ["./reports"]
+    - name: patch_writer
+      entrypoint: tools/patch_writer.py
+      permissions: ["write:./patches"]

@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  web:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    environment:
+      - SERVICE_ROLE=web
+  app:
+    image: python:3.11-slim
+    command: ["python","/app/app.py"]
+    volumes:
+      - ./app:/app
+    environment:
+      - SERVICE_ROLE=app
+  opa:
+    image: openpolicyagent/opa:latest
+    command: ["run","--server","/policies"]
+    volumes:
+      - ./policies:/policies:ro

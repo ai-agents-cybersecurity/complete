@@ -1,0 +1,22 @@
+🚀 Starting Security Agent Demo
+==================================================
+Processing 22 security events...
+
+🚫 BLOCKING IP: 203.0.113.0 for 3600 seconds
+   Reason: known_malicious_ip
+   Confidence: 0.95
+
+⚠️  SECURITY ALERT: traffic_anomaly_high
+   Anomaly Score: 1.0
+   Confidence: 0.8
+
+==================================================
+📊 AGENT STATISTICS
+   name: ThreatDetectionAgent
+   active: True
+   processed_events: 22
+   uptime_seconds: 2.4
+   events_per_second: 9.17
+
+🚫 Blocked IPs: 1
+⚠️  Generated Alerts: 1

@@ -1,0 +1,4 @@
+if tool in HIGH_RISK or risk_score >= 70:
+  require_human_approval()
+  log(conversation, tool, args, model_version, policy_hash, eval_scores)
+  abort_if_logging_failed()

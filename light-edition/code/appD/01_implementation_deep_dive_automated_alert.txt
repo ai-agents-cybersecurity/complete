@@ -1,0 +1,24 @@
+# Production configuration for alert triage agent
+alert_triage_config = {
+    "model_ensemble": {
+        "random_forest": {"weight": 0.3, "features": ["time_series", "frequency"]},
+        "neural_network": {"weight": 0.4, "features": ["content", "context"]},
+        "rule_engine": {"weight": 0.3, "features": ["ioc_match", "threshold"]}
+    },
+    "contextual_enrichment": {
+        "asset_criticality": True,
+        "user_behavior_baseline": True,
+        "threat_intel_correlation": True,
+        "environmental_factors": True
+    },
+    "decision_thresholds": {
+        "auto_close": 0.95,      # Confidence for automatic closure
+        "auto_escalate": 0.15,   # Confidence for immediate escalation
+        "human_review": 0.4      # Between 0.15-0.4 requires review
+    },
+    "performance_targets": {
+        "processing_time_ms": 100,
+        "false_positive_rate": 0.05,
+        "false_negative_rate": 0.01
+    }
+}

@@ -1,0 +1,21 @@
+# Example: Ethical guardrails
+ethical_constraints:
+  fairness:
+    - demographic_parity: true
+    - equal_opportunity: true
+    - bias_threshold: 0.05
+
+  privacy:
+    - data_minimization: enforced
+    - purpose_limitation: strict
+    - consent_required: explicit
+
+  transparency:
+    - decision_explanations: mandatory
+    - model_cards: published
+    - impact_assessments: quarterly
+
+  accountability:
+    - human_oversight: required
+    - audit_trails: immutable
+    - liability_clear: defined

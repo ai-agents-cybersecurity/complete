@@ -1,0 +1,10 @@
+package macp
+
+default allow = false
+
+allow {
+  input.tool == "isolate_host"
+  input.context.severity == "High"
+  input.context.oversight == "HITL"
+  input.context.approver != ""
+}

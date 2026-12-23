@@ -1,0 +1,44 @@
+{
+  "dashboard": {
+    "title": "AI Agent Security Dashboard",
+    "panels": [
+      {
+        "title": "Agent Decision Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(agent_decisions_total[5m])",
+            "legendFormat": "{{agent_id}}"
+          }
+        ]
+      },
+      {
+        "title": "Security Violations",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "sum(increase(security_violations_total[1h]))"
+          }
+        ]
+      },
+      {
+        "title": "Model Confidence Distribution",
+        "type": "heatmap",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, agent_confidence_bucket)"
+          }
+        ]
+      },
+      {
+        "title": "Kill Switch Activations",
+        "type": "alert",
+        "targets": [
+          {
+            "expr": "increase(kill_switch_activated_total[5m]) > 0"
+          }
+        ]
+      }
+    ]
+  }
+}

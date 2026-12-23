@@ -1,0 +1,29 @@
+agent:
+  name: "incident_triage_assistant"
+  owners: ["secops@company.com"]
+  environment: "prod"
+  model: "provider/model@version"
+  privileges:
+    data_scopes: ["tickets.read", "assets.read"]
+    actions: ["create_incident.draft", "notify_channel.lowrisk"]
+  secrets:
+    - "kv://vault/ai/triage/token"  # rotation: 30d, scope: tickets.read
+  tools:
+    - name: "tickets_api"
+      endpoint: "https://tickets.internal/api"
+      auth: "oauth-client-cred"
+      allowed_methods: ["GET", "POST.draft_only"]
+  memory:
+    vector_store: "vs://prod/triage"
+    ttl_days: 14
+    pii_allowed: false
+  comms:
+    mcp_channels: ["triage_mesh"]
+    auth: "mTLS+sig"
+  logs:
+    sink: "siem://prod/ai"
+    retention_days: 365
+  sdlc:
+    threat_model: "tm://2025-Q1"
+    last_redteam: "2025-03-10"
+    sla_owner: "AppSec"

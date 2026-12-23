@@ -1,0 +1,32 @@
+{
+ "AI_Phishing_Campaign": {
+  "name": "AI-Crafted Spear Phishing with Social Engineering",
+  "phases": [
+   {
+    "phase": "Reconnaissance",
+    "technique": "Gather Victim Identity Information (T1598)",
+    "ai_enhancement": "LLM analysis of social media and public records",
+    "description": "AI agent scrapes LinkedIn, Twitter, company websites to build detailed target profiles"
+   },
+   {
+    "phase": "Resource Development", 
+    "technique": "Acquire Infrastructure (T1583)",
+    "ai_enhancement": "Automated domain generation and hosting setup",
+    "description": "AI generates convincing domain names and deploys phishing infrastructure"
+   },
+   {
+    "phase": "Initial Access",
+    "technique": "Spearphishing Attachment (T1566.001)",
+    "ai_enhancement": "Personalized content generation at scale",
+    "description": "LLM crafts highly personalized emails mimicking writing style and context"
+   },
+   {
+    "phase": "Execution",
+    "technique": "User Execution (T1204)",
+    "ai_enhancement": "Adaptive social engineering",
+    "description": "AI adjusts approach based on target response patterns"
+   }
+  ],
+  "success_probability": 0.73,
+  "detection_difficulty": "High"
+ }

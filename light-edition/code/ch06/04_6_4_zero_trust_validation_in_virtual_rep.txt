@@ -1,0 +1,8 @@
+package access
+default allow = false
+allow {
+  input.user.role == "analyst"
+  input.device.compliant == true
+  input.context.network in {"corp", "trusted_vpn"}
+  input.token.ttl_minutes <= 60
+}

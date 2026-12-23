@@ -1,0 +1,21 @@
+response_automation:
+  containment_actions:
+    - isolate_host:
+        approval: automatic_under_threshold
+        threshold: risk_score < 70
+        rollback: automatic_on_false_positive
+
+    - disable_account:
+        approval: human_required
+        sla: 5_minutes
+        escalation: manager_approval
+
+    - block_ip:
+        approval: automatic
+        duration: 24_hours
+        allowlist_check: mandatory
+
+  orchestration:
+    platforms: [splunk_phantom, palo_alto_cortex, crowdstrike]
+    decision_model: weighted_voting
+    conflict_resolution: most_restrictive

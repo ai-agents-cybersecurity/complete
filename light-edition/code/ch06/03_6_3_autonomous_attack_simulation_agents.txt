@@ -1,0 +1,15 @@
+agents = {
+  "red": RedAgent(goals=["exfiltrate_sensitive_data"], budget={"steps": 25}),
+  "blue": BlueAgent(playbooks=["isolate_host","revoke_token","challenge_mfa"])
+}
+
+for step in range(agents["red"].budget["steps"]):
+  obs = twin.observe()
+  action = agents["red"].plan(obs)
+  if policy_engine.permit(action):
+    result = twin.execute(action)
+    agents["red"].learn(result)
+  detection = agents["blue"].monitor(obs, result)
+  if detection.confidence > 0.8:
+    response = agents["blue"].respond(detection)
+    audit.log(response)

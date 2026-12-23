@@ -1,0 +1,265 @@
+# oas-production-config.yaml
+version: 3.0
+name: production-oas-framework
+environment: production
+
+observability:
+  metrics:
+    collection:
+      - name: agent.actions.total
+        type: counter
+        labels: [agent_id, action_type, status, environment]
+        alert_threshold: 1000/min
+
+      - name: agent.decision.latency
+        type: histogram
+        buckets: [10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
+        slo_target: p99 < 1000ms
+
+      - name: agent.confidence.score
+        type: gauge
+        labels: [agent_id, model_version, decision_type]
+        alert_if: < 0.7
+
+      - name: system.kill_switch.activations
+        type: counter
+        labels: [agent_id, reason, severity]
+        page_on_increment: true
+
+    aggregation:
+      - type: rate
+        metrics: [agent.actions.total]
+        window: 5m
+
+      - type: percentile
+        metrics: [agent.decision.latency]
+        percentiles: [50, 90, 95, 99, 99.9]
+
+  tracing:
+    enabled: true
+    sampling:
+      strategy: adaptive
+      initial_rate: 0.1
+      peak_rate: 1.0
+      error_rate: 1.0  # Always trace errors
+
+    exporters:
+      - type: jaeger
+        endpoint: jaeger.monitoring.internal:6831
+
+      - type: datadog
+        api_key: ${DD_API_KEY}
+
+      - type: x-ray
+        region: us-east-1
+
+    correlation:
+      propagate_headers: [x-trace-id, x-request-id, x-session-id]
+      generate_if_missing: true
+
+  logging:
+    structured: true
+    level: INFO
+    sensitive_data_masking: true
+
+    outputs:
+      - type: cloudwatch
+        log_group: /aws/lambda/ai-agents
+        retention_days: 90
+
+      - type: elasticsearch
+        index_pattern: ai-agents-%{+YYYY.MM.dd}
+        pipeline: security-enrichment
+
+      - type: splunk
+        hec_endpoint: https://splunk.internal:8088
+        index: ai_security
+
+    required_fields:
+      - timestamp
+      - correlation_id
+      - agent_id
+      - action_type
+      - decision_factors
+      - confidence_score
+      - risk_score
+      - outcome
+      - duration_ms
+
+auditability:
+  storage:
+    primary:
+      type: blockchain  # Immutable ledger
+      consensus: pbft
+      replication_factor: 5
+
+    backup:
+      type: append_only_db
+      encryption: AES-256-GCM
+      key_rotation: quarterly
+
+    archive:
+      type: glacier
+      retention_years: 7
+      compliance_tags: [sox, gdpr, ai_act]
+
+  integrity:
+    signing_algorithm: RSA-4096
+    hash_algorithm: SHA3-512
+    timestamp_authority: https://tsa.internal/
+
+  compliance:
+    frameworks:
+      - name: EU_AI_Act
+        reports: [transparency, performance, bias]
+        frequency: monthly
+
+      - name: SOC2_Type2
+        controls: [CC6.1, CC6.2, CC6.3]
+        attestation: quarterly
+
+      - name: ISO27001
+        controls: [A.12.1, A.12.4, A.16.1]
+        audit: annually
+
+    reporting:
+      automated: true
+      formats: [json, pdf, csv]
+      distribution: [compliance@, security@, legal@]
+
+  forensics:
+    capabilities:
+      - replay_any_decision
+      - point_in_time_recovery
+      - decision_tree_visualization
+      - impact_analysis
+
+    tools:
+      - name: decision_replay
+        endpoint: https://forensics.internal/replay
+
+      - name: timeline_reconstruction
+        endpoint: https://forensics.internal/timeline
+
+safety:
+  circuit_breakers:
+    default:
+      error_threshold_percent: 50
+      request_volume_threshold: 20
+      sleep_window_ms: 30000
+
+    per_agent:
+      response_agent:
+        error_threshold_percent: 30
+        timeout_ms: 10000
+
+      detection_agent:
+        error_threshold_percent: 40
+        timeout_ms: 30000
+
+  deployment:
+    strategy:
+      type: blue_green_with_canary
+      canary:
+        initial_percent: 1
+        increment_percent: 10
+        increment_interval: 15m
+
+      validation:
+        automated_tests: true
+        smoke_tests: [health, basic_decision, kill_switch]
+
+      rollback:
+        automatic: true
+        triggers:
+          - error_rate > 10%
+          - latency_p99 > 5000ms
+          - confidence_avg < 0.6
+
+  chaos_engineering:
+    enabled: true
+    experiments:
+      - name: network_partition
+        frequency: weekly
+        duration: 5m
+
+      - name: resource_exhaustion
+        frequency: monthly
+        cpu_limit: 90%
+        memory_limit: 85%
+
+      - name: byzantine_agent
+        frequency: quarterly
+        behavior: malicious_decisions
+
+    game_days:
+      frequency: quarterly
+      scenarios:
+        - total_kill_switch_failure
+        - mass_agent_compromise
+        - cascade_failure
+        - data_poisoning_attack
+
+monitoring:
+  dashboards:
+    - name: Executive Overview
+      refresh: 1m
+      widgets:
+        - total_agents_active
+        - decisions_per_second
+        - threat_level_indicator
+        - cost_per_decision
+
+    - name: SOC Operations
+      refresh: 10s
+      widgets:
+        - real_time_decisions
+        - intervention_queue
+        - anomaly_scores
+        - kill_switch_status
+
+    - name: Engineering Debug
+      refresh: 5s
+      widgets:
+        - trace_waterfall
+        - error_logs
+        - resource_utilization
+        - model_performance
+
+  alerting:
+    channels:
+      critical:
+        - pagerduty
+        - phone_call
+        - executive_email
+
+      high:
+        - slack_security
+        - pagerduty
+        - email
+
+      medium:
+        - slack_general
+        - email
+
+      low:
+        - jira_ticket
+        - email_digest
+
+    rules:
+      - name: kill_switch_activated
+        severity: critical
+        notify_immediately: true
+
+      - name: confidence_below_threshold
+        severity: high
+        threshold: 0.6
+        duration: 5m
+
+      - name: unusual_decision_pattern
+        severity: medium
+        detection: ml_anomaly
+
+      - name: approaching_rate_limit
+        severity: low
+        threshold: 80%

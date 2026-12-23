@@ -1,0 +1,4 @@
+# Use Google Colab - no installation needed
+# Go to: https://colab.research.google.com
+# Create new notebook and run:
+!pip install langchain openai pandas numpy

@@ -1,0 +1,23 @@
+alert_triage:
+  ml_models:
+    - random_forest_classifier:
+        features: 127
+        trees: 500
+        accuracy: 0.94
+    - lstm_sequence_analyzer:
+        sequence_length: 24_hours
+        hidden_units: 256
+    - graph_neural_network:
+        node_features: assets
+        edge_features: communications
+
+  decision_logic:
+    auto_close:
+      confidence_threshold: 0.95
+      require_unanimous: true
+      audit_sample_rate: 0.05
+
+    auto_escalate:
+      severity_threshold: critical
+      confidence_threshold: 0.70
+      notification_channels: [pagerduty, slack_critical]

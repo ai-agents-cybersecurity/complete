@@ -1,0 +1,21 @@
+# Example circuit breaker configuration
+policy_version: "v2.1.3"
+max_actions_per_hour: 25
+max_hosts_isolated_simultaneously: 5
+forbidden_operations:
+  - "delete_backup"
+  - "disable_mfa" 
+  - "modify_admin_accounts"
+
+high_impact_thresholds:
+  - action: "network_segment_block"
+    threshold: ">10 affected_users"
+    require_human_approval: true
+  - action: "system_shutdown"
+    threshold: "ANY"
+    require_human_approval: true
+
+escalation:
+  on_limit_reached: "halt_and_notify"
+  notify_channels: ["#soc-alerts", "security-oncall@company.com"]
+  fallback_mode: "monitor_only"

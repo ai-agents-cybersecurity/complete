@@ -1,0 +1,12 @@
+ALERT: Potential data exfiltration detected
+
+REASONING:
+✓ Host 192.168.1.45 uploaded 2.3GB to cloud storage (unusual for this system)
+✓ Transfer occurred at 3:17 AM (outside normal business hours)  
+✓ User account 'j.smith' typically uploads <50MB per day (95th percentile: 47MB)
+✓ Destination domain 'temp-files-share[.]ru' not on approved vendor list
+✓ Similar pattern observed in APT-29 campaigns (85% confidence match)
+
+RECOMMENDED ACTION: Isolate host, preserve forensic evidence, verify user identity
+CONFIDENCE: High (87%)
+IMPACT: Medium (affects 1 user, potential data loss)

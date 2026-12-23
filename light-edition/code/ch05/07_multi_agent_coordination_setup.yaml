@@ -1,0 +1,99 @@
+# coordination-namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: security-agents
+  labels:
+    security-tier: agents
+---
+# redis-cluster.yaml
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redis-cluster
+  namespace: security-agents
+spec:
+  serviceName: redis-cluster-service
+  replicas: 3
+  selector:
+    matchLabels:
+      app: redis-cluster
+  template:
+    metadata:
+      labels:
+        app: redis-cluster
+    spec:
+      containers:
+      - name: redis
+        image: redis:7-alpine
+        ports:
+        - containerPort: 6379
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "200m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        volumeMounts:
+        - name: redis-data
+          mountPath: /data
+        - name: redis-config
+          mountPath: /usr/local/etc/redis/redis.conf
+          subPath: redis.conf
+      volumes:
+      - name: redis-config
+        configMap:
+          name: redis-config
+  volumeClaimTemplates:
+  - metadata:
+      name: redis-data
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: 10Gi
+---
+# agent-coordination.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-coordinator
+  namespace: security-agents
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: agent-coordinator
+  template:
+    metadata:
+      labels:
+        app: agent-coordinator
+    spec:
+      containers:
+      - name: coordinator
+        image: myregistry.com/agent-coordinator:v1.0.0
+        ports:
+        - containerPort: 8080
+        env:
+        - name: REDIS_CLUSTER_ENDPOINTS
+          value: "redis-cluster-service:6379"
+        - name: COORDINATION_MODE
+          value: "production"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "200m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          periodSeconds: 10

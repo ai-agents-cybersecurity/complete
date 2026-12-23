@@ -1,0 +1,72 @@
+# kill-switch-policy.yaml
+version: 2.0
+metadata:
+  name: agent-kill-switch-policy
+  owner: security-engineering
+  classification: critical-control
+  last-updated: 2025-01-15
+  compliance: [EU-AI-Act, SOC2-Type2, ISO27001]
+
+global-thresholds:
+  max-actions-per-minute: 10
+  max-hosts-affected: 5
+  max-data-access-gb: 1
+  anomaly-score-threshold: 0.85
+  confidence-floor: 0.70
+
+behavioral-patterns:
+  suspicious-sequences:
+    - pattern: [reconnaissance, lateral-movement, exfiltration]
+      window: 300s
+      action: immediate-halt
+    - pattern: [privilege-escalation, config-change]
+      window: 60s
+      action: require-approval
+
+per-agent-overrides:
+  response-agent:
+    max-actions-per-minute: 5
+    max-hosts-affected: 3
+    requires-approval: ["delete", "modify-config", "disable-service"]
+    allow-list-only: true
+
+  detection-agent:
+    max-queries-per-minute: 100
+    max-data-access-gb: 10
+    read-only: true
+
+  orchestration-agent:
+    max-child-agents: 10
+    max-recursion-depth: 3
+    coordination-timeout: 120s
+
+circuit-breakers:
+  - trigger: action-rate-exceeded
+    response: graduated-throttle
+    stages:
+      - threshold: 80%
+        action: warning
+      - threshold: 90%
+        action: throttle-50%
+      - threshold: 100%
+        action: pause-and-alert
+    cooldown: 300s
+    escalation: security-ops
+
+  - trigger: anomaly-detected
+    confidence-required: 0.95
+    response: immediate-halt
+    requires-manual-reset: true
+    escalation: [incident-response, ciso]
+
+  - trigger: repeated-failures
+    threshold: 5
+    window: 60s
+    response: quarantine-agent
+    investigation-required: true
+    escalation: engineering
+
+quantum-ready:
+  crypto-agility: enabled
+  algorithm-rotation: automatic
+  pqc-algorithms: [CRYSTALS-Kyber, CRYSTALS-Dilithium]

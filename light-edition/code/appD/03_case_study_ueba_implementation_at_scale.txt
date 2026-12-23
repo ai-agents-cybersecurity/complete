@@ -1,0 +1,37 @@
+ueba_deployment:
+  data_sources:
+    - active_directory: 
+        events: [login, logout, privilege_change]
+    - endpoint:
+        events: [file_access, process_execution, network_connections]
+    - email:
+        events: [send, receive, forward, attachment]
+    - web_proxy:
+        events: [url_access, download, upload]
+    - badge_access:
+        events: [building_entry, floor_access, datacenter]
+
+  behavioral_models:
+    - peer_group_analysis:
+        clustering: dynamic_kmeans
+        deviation_threshold: 3_sigma
+    - temporal_patterns:
+        working_hours: personalized
+        access_velocity: adaptive
+    - sequence_analysis:
+        markov_chains: order_3
+        lstm_predictions: 24_hour_window
+
+  risk_scoring:
+    factors:
+      - behavioral_deviation: 0.3
+      - data_sensitivity: 0.25
+      - access_anomaly: 0.25
+      - temporal_unusual: 0.2
+
+  response_automation:
+    score_0_30: monitor
+    score_30_60: enhanced_monitoring
+    score_60_80: manager_notification
+    score_80_95: security_investigation
+    score_95_100: immediate_suspension

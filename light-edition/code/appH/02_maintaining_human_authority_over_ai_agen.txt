@@ -1,0 +1,17 @@
+# Example: Decision authority matrix
+decision_authority:
+  autonomous:
+    - read_public_data
+    - generate_reports
+    - send_notifications
+
+  human_review:
+    - modify_configurations
+    - access_sensitive_data
+    - execute_remediations
+
+  prohibited:
+    - delete_audit_logs
+    - modify_own_code
+    - bypass_security_controls
+    - access_financial_systems

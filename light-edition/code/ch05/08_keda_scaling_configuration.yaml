@@ -1,0 +1,76 @@
+# keda-scaledobject.yaml
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: security-agent-scaler
+  namespace: security-agents
+spec:
+  scaleTargetRef:
+    name: security-agent
+  pollingInterval: 30
+  cooldownPeriod: 300
+  minReplicaCount: 3
+  maxReplicaCount: 50
+  triggers:
+  - type: redis
+    metadata:
+      address: redis-cluster-service:6379
+      listName: security_events_queue
+      listLength: "100"
+      enableTLS: "false"
+  - type: prometheus
+    metadata:
+      serverAddress: http://prometheus-server:9090
+      metricName: agent_queue_depth
+      threshold: "500"
+      query: avg(agent_queue_depth{namespace="security-agents"})
+  - type: external-push
+    metadata:
+      scalerAddress: agent-coordinator-service:8080
+      metricName: coordination_load
+      threshold: "0.8"
+---
+# network-policy.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: security-agent-netpol
+  namespace: security-agents
+spec:
+  podSelector:
+    matchLabels:
+      app: security-agent
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: monitoring
+    ports:
+    - protocol: TCP
+      port: 8090  # metrics port
+  - from:
+    - podSelector:
+        matchLabels:
+          app: agent-coordinator
+    ports:
+    - protocol: TCP
+      port: 8080
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: redis-cluster
+    ports:
+    - protocol: TCP
+      port: 6379
+  - to: []
+    ports:
+    - protocol: TCP
+      port: 443  # HTTPS outbound
+    - protocol: TCP
+      port: 53   # DNS
+    - protocol: UDP
+      port: 53   # DNS

@@ -1,0 +1,25 @@
+🔒 Starting Brute Force Detection Agent Demo
+==================================================
+
+📝 Simulating authentication events...
+🚨 SECURITY ALERT: Brute force attack detected from 203.0.113.10. 5 failed attempts against 1 accounts in 300 seconds. IP blocked automatically.
+📊 Reflection: Response was successful (confidence: high)
+🚨 SECURITY ALERT: Brute force attack detected from 203.0.113.10. 7 failed attempts against 3 accounts in 300 seconds. IP blocked automatically.
+📊 Reflection: Response was successful (confidence: high)
+
+📊 Final Security Report:
+==============================
+{
+  "summary": {
+    "total_incidents": 2,
+    "blocked_ips": 1,
+    "avg_attack_velocity": 1.23,
+    "detection_threshold": 3,
+    "time_window": 300
+  },
+  "top_targeted_accounts": {
+    "admin": 2,
+    "root": 1,
+    "administrator": 1
+  }
+}

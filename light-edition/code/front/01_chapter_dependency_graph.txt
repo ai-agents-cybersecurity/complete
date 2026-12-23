@@ -1,0 +1,29 @@
+Foundation Layer (Read First):
+├── Chapter 1: Strategic Role
+└── Chapter 2: Core Concepts
+
+Technical Layer (Choose Your Path):
+├── Path A: Architecture Focus
+│   ├── Chapter 3: Agent Architectures
+│   ├── Chapter 5: Enterprise Scaling
+│   └── Chapter 6: Digital Twins
+│
+├── Path B: AI/ML Focus
+│   ├── Chapter 7: Predictive Defense
+│   ├── Chapter 8: Behavioral Analytics
+│   └── Chapter 9: Explainable AI
+│
+└── Path C: Operations Focus
+    ├── Chapter 11: Operationalizing
+    ├── Chapter 12: SOC Integration
+    └── Chapter 13: Monitoring
+
+Governance Layer (Essential for Production):
+├── Chapter 4: Human Oversight
+├── Chapter 10: Ethics & Governance
+└── Chapter 16: Securing Agents
+
+Future Vision (Strategic Planning):
+├── Chapter 14: Trends & Roadmap
+├── Chapter 15: Attack Surface
+└── Chapter 17: Conclusion

@@ -1,0 +1,6 @@
+{
+  "user": {"role": "engineer"},
+  "device": {"compliant": false},
+  "context": {"network": "corp"},
+  "token": {"ttl_minutes": 45}
+}

@@ -1,0 +1,33 @@
+ai-agents-cybersecurity/
+├── quick-start/           # 30-minute agent from Appendix A
+├── chapter-examples/      # Code from each chapter
+│   ├── ch01-strategic/   # Alert triage example
+│   ├── ch02-concepts/     # SPAR implementation
+│   ├── ch03-architectures/# Reactive, deliberative, hybrid agents
+│   ├── ch04-oversight/    # HITL/HOTL/HIC patterns
+│   ├── ch05-scaling/      # Enterprise scaling examples
+│   ├── ch06-digital-twins/# Network simulation
+│   ├── ch07-predictive/   # EPSS integration
+│   ├── ch08-identity/     # UEBA implementation
+│   ├── ch09-explainable/  # LIME/SHAP examples
+│   ├── ch10-governance/   # Compliance frameworks
+│   ├── ch11-operations/   # Deployment playbooks
+│   ├── ch12-soc/         # SIEM integrations
+│   ├── ch13-monitoring/   # Observability stack
+│   ├── ch14-trends/      # Future tech demos
+│   ├── ch15-threats/     # Red team tools
+│   └── ch16-hardening/   # Security controls
+├── production-ready/      # Full implementations
+│   ├── alert-triage/     # Production alert system
+│   ├── threat-hunting/   # Autonomous hunter
+│   ├── incident-response/# IR orchestration
+│   └── vulnerability-mgmt/# Predictive patching
+├── integrations/         # Third-party integrations
+│   ├── splunk/          # Splunk apps
+│   ├── elastic/         # Elasticsearch
+│   ├── sentinel/        # Microsoft Sentinel
+│   └── crowdstrike/     # EDR integration
+├── docker/              # Container deployments
+├── kubernetes/          # K8s manifests
+├── terraform/          # Infrastructure as code
+└── tests/             # Test suites

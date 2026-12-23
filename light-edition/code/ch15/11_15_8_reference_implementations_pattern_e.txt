@@ -1,0 +1,11 @@
+default allow = false
+allow {
+  input.environment == "prod"
+  input.risk_level == "low"
+  input.tool_name in {"tickets.read", "assets.read"}
+}
+
+require_hitl {
+  input.tool_name == "notify_client"
+  input.environment == "prod"
+}
