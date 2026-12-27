@@ -270,3 +270,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **⚡ Ready to transform your security operations with AI?** Start with the quick-start guide and have your first agent running in 30 minutes!
 
 *"The future of cybersecurity isn't human OR machine—it's human AND machine, working together at unprecedented scale and speed."* - Nicolas Cravino
+
+## Repository profile
+
+- [View the repository profile](https://ai-agents-cybersecurity.github.io/complete/profile/)
